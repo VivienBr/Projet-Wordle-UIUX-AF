@@ -1,15 +1,53 @@
 <template>
-  <div style="text-align: left; width: 400px">
-    
-  </div>
+  <div :class="`lettre etat${lettre.etat}`">{{ lettre.cara.toUpperCase() }}</div>
 </template>
 
 <script>
 
 export default {
   name: 'Lettre',
+  props: {
+    lettre: {
+      type: Object,
+      required: true
+    }
+  }
 }
 </script>
 
 <style>
+.lettre {
+  padding: 10px;
+  background-color: silver;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 5px;
+  width: 40px;
+  text-align: center;
+}
+
+.etat0 {
+  background-color: silver;
+}
+
+.etat1 {
+  background-color: dimgray;
+}
+
+.etat2 {
+  background-color: goldenrod;
+}
+
+.etat3 {
+  background-color: forestgreen;
+}
 </style>
+
+/**
+Etats de lettre : 
+  0 = neutre
+  1 = mauvaise
+  2 = bonne mais mauvaise place
+  3 = bonne et bonne place
+*/
