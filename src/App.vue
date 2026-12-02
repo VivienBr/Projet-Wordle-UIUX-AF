@@ -25,5 +25,16 @@ export default {
   text-align: center;
   color: #2c3e50;
   margin-top: 60px;
+  background-color: seashell;
+  width: 100%;
+  height: 100%;
+}
+
+.cliquable {
+  cursor: pointer;
+}
+
+.cliquable:hover {
+  opacity: 0.85;
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div :class="`lettre etat${lettre.etat}`">{{ lettre.cara.toUpperCase() }}</div>
+  <div :class="`lettre etat${lettre.etat} ${lettre.cliquable ? 'cliquable' : ''}`" @click="clicLettre">{{ lettre.cara }}</div>
 </template>
 
 <script>
@@ -10,6 +10,13 @@ export default {
     lettre: {
       type: Object,
       required: true
+    }
+  },
+  methods: {
+    clicLettre() {
+      if (this.lettre.cliquable) {
+        this.$emit('clicLettre', this.lettre);
+      }
     }
   }
 }
@@ -24,6 +31,7 @@ export default {
   font-weight: bold;
   border-radius: 5px;
   width: 40px;
+  height: 50px;
   text-align: center;
 }
 

@@ -1,7 +1,5 @@
 <template>
-  <div style="text-align: left; width: 400px">
-    
-  </div>
+  <div></div>
 </template>
 
 <script>

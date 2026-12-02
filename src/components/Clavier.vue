@@ -1,7 +1,12 @@
 <template>
   <div id="clavier">
-    <Lettre v-for="lettre in this.lettres" :lettre="lettre" :key="lettre.cara"></Lettre>
-    <div id="valider">Valider</div>
+    <div id="lettres">
+      <Lettre v-for="lettre in this.lettres" :lettre="lettre" :key="lettre.cara" @clicLettre="clicLettre"></Lettre>
+    </div>
+    <div id="boutons">
+      <div id="effacer" class="cliquable" @click="effacerLettre">Effacer</div>
+      <div id="valider" class="cliquable" @click="validerMot">Valider</div>
+    </div>
   </div>
 </template>
 
@@ -16,12 +21,12 @@ export default {
   data() {
     return {
       lettres: [],
-      alphabet: ['a', 'z', 'e', 'r' ,'t', 'y', 'u', 'i', 'o', 'p', 'q', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'w', 'x', 'c', 'v', 'b', 'n']
+      alphabet: ['A', 'Z', 'E', 'R' ,'T', 'Y', 'U', 'I', 'O', 'P', 'Q', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'W', 'X', 'C', 'V', 'B', 'N']
     }
   },
   mounted() {
     this.alphabet.forEach(l => {
-      this.lettres.push({"cara": l, "etat": Math.floor(Math.random() * 4)});
+      this.lettres.push({"cara": l, "etat": Math.floor(Math.random() * 4), "cliquable": true});
     });
   },
   methods: {
@@ -29,6 +34,15 @@ export default {
       this.lettres.forEach(lettre => {
         lettre.etat = 0
       });
+    },
+    clicLettre(lettre) {
+      this.$emit('clicLettre', lettre);
+    },
+    validerMot() {
+      this.$emit('validerMot');
+    },
+    effacerLettre() {
+      this.$emit('effacerLettre');
     }
   }
 }
@@ -38,19 +52,36 @@ export default {
 #clavier {
   display: flex;
   flex-direction: row;
+  gap: 20px;
+  width: 600px;
+  align-items: center;
+}
+
+#lettres {
+  display: flex;
+  flex-direction: row;
   justify-content: center;
   flex-wrap: wrap;
   width: 450px;
   gap: 3px;
 }
 
-#valider {
+#effacer, #valider {
   padding: 10px;
-  background-color: teal;
   color: white;
   font-size: 20px;
   font-weight: bold;
   border-radius: 5px;
   text-align: center;
+  margin: 5px;
+  width: 100px;
+}
+
+#effacer {
+  background-color: firebrick;
+}
+
+#valider {
+  background-color: teal;
 }
 </style>
