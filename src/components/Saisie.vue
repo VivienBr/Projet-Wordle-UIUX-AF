@@ -42,9 +42,11 @@ export default {
         this.mot += lettre.cara.toLowerCase();
       }
     },
-    validerMot() {
+    validerMot() {      
+      // ajouter le test avec l'api et le changement d'état des lettres + corriger le bug qui fait que le mot validé est lié à la saisie
       console.log(this.mot);
       this.$emit("validerMot", this.lettres);
+      //this.reinitialiserSaisie();   à rajouter quand le bug sera corrigé
     },
     effacerLettre() {
       if (this.mot.length > 0) {
