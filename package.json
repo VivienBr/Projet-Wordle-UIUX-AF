@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve --port 4000",
-    "build": "vue-cli-service build",
+    "serve": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --port 4000",
+    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build",
     "test": "./node_modules/.bin/cypress run",
     "test:headed": "./node_modules/.bin/cypress run --headed",
     "test:interactive": "./node_modules/.bin/cypress open"
@@ -22,6 +22,7 @@
     "@vue/cli-service": "~4.5.14",
     "@vue/compiler-sfc": "^3.2.20",
     "babel-eslint": "^10.1.0",
+    "cross-env": "^10.1.0",
     "eslint": "^8.1.0",
     "eslint-plugin-vue": "^7.20.0"
   },

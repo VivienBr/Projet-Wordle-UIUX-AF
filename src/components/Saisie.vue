@@ -33,7 +33,10 @@ export default {
     reinitialiserSaisie() {
       this.lettres.forEach(lettre => {
         lettre.cara = "";
+        lettre.etat = 0;
       });
+      this.mot = "";
+      this.id_curseur = 0;
     },
     clicLettreClavier(lettre) {
       if (this.id_curseur < 5) {
@@ -42,11 +45,12 @@ export default {
         this.mot += lettre.cara.toLowerCase();
       }
     },
-    validerMot() {      
-      // ajouter le test avec l'api et le changement d'état des lettres + corriger le bug qui fait que le mot validé est lié à la saisie
+    validerMot() {
+      // ajouter le test avec l'api et le changement d'état des lettres
       console.log(this.mot);
-      this.$emit("validerMot", this.lettres);
-      //this.reinitialiserSaisie();   à rajouter quand le bug sera corrigé
+      const copieLettres = this.lettres.map(lettre => ({ ...lettre }));
+      this.$emit("validerMot", copieLettres);
+      this.reinitialiserSaisie();
     },
     effacerLettre() {
       if (this.mot.length > 0) {
