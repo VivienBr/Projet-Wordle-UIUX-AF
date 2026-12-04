@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.idea/
+.vscode/
+cypress/screenshots/
+cypress/videos/
+*.log
+.DS_Store

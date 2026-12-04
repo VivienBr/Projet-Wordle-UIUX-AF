@@ -1,0 +1,21 @@
+{
+  "name": "projet-front-sdl",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "3.5.43"
+  },
+  "devDependencies": {
+    "vite": "8.3.4",
+    "@vitejs/plugin-vue": "6.0.10"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0"
+  }
+}
