@@ -5,7 +5,7 @@
     </div>
     <div id="boutons">
       <div id="effacer" class="cliquable" @click="effacerLettre">Effacer</div>
-      <div id="valider" :class="`cliquable ${this.valider_disabled ? "disabled" : ""}`" @click="validerMot">Entrée</div>
+      <div id="valider" :class="`${this.valider_disabled ? 'disabled' : 'cliquable'}`" @click="validerMot">Entrée</div>
     </div>
   </div>
 </template>
@@ -95,6 +95,6 @@ export default {
 
 #valider.disabled {
   opacity: 0.4;
-  cursor: normal;
+  cursor: unset;
 }
 </style>

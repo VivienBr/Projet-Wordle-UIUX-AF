@@ -31,8 +31,11 @@ export default {
   font-weight: bold;
   border-radius: 5px;
   width: 40px;
-  height: 50px;
+  height: 25px;
   text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .etat0 {

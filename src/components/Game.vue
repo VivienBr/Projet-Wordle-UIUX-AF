@@ -3,9 +3,9 @@
     <Mot v-for="mot in mots_valides" :mot="mot" />
     <div id="saisie">
       <div id="input">
-        <Lettre v-for="lettre in this.lettres" :lettre="lettre" />
+        <Lettre v-for="lettre in this.lettres_input" :lettre="lettre" />
       </div>
-      <VirtualKeyboard v-model="valider_disabled" @clicLettre="clicLettreClavier" @validerMot="validerMot" @effacerLettre="effacerLettre" />
+      <VirtualKeyboard v-model="this.valider_disabled" :valider_disabled="valider_disabled" @clicLettre="clicLettreClavier" @validerMot="validerMot" @effacerLettre="effacerLettre" />
   </div>
   </div>
 </template>
@@ -17,7 +17,7 @@ import Lettre from './Lettre.vue';
 import VirtualKeyboard from './VirtualKeyboard.vue';
 
 export default {
-  name: 'Jeu',
+  name: 'Game',
   components: {
     Mot,
     Chrono,
@@ -36,7 +36,7 @@ export default {
   },
   mounted() {
     for (let i=0; i<5; i++) {
-      this.lettres.push({"cara": "", "etat": 0, "cliquable": false});
+      this.lettres_input.push({"cara": "", "etat": 0, "cliquable": false});
     }
   },
   methods: {
@@ -44,7 +44,7 @@ export default {
       this.mots_valides.push(mot);
     },
     reinitialiserSaisie() {
-      this.lettres.forEach(lettre => {
+      this.lettres_input.forEach(lettre => {
         lettre.cara = "";
         lettre.etat = 0;
       });
@@ -53,23 +53,29 @@ export default {
     },
     clicLettreClavier(lettre) {
       if (this.id_curseur < 5) {
-        this.lettres[this.id_curseur].cara = lettre.cara;
+        this.lettres_input[this.id_curseur].cara = lettre.cara;
         this.id_curseur += 1;
         this.mot += lettre.cara.toLowerCase();
+        if (this.id_curseur == 5) {
+          this.valider_disabled = false;
+        } else {
+          this.valider_disabled = true;
+        }
       }
     },
     effacerLettre() {
       if (this.mot.length > 0) {
         this.id_curseur -= 1;
-        this.lettres[this.id_curseur].cara = "";
+        this.lettres_input[this.id_curseur].cara = "";
         this.mot = this.mot.substring(0, this.mot.length - 1);
+        this.valider_disabled = true;
       }
     },
     validerMot() {
       // ajouter le test avec l'api et le changement d'état des lettres
       if (this.mot.length == 5) {
         console.log(this.mot);
-        const copieLettres = this.lettres.map(lettre => ({ ...lettre }));
+        const copieLettres = this.lettres_input.map(lettre => ({ ...lettre }));
         this.mots_valides.push(copieLettres);
         this.reinitialiserSaisie();
       }

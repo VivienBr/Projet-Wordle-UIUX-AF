@@ -1,5 +1,5 @@
 <template>
-  <div style="text-align: left; width: 400px">
+  <div style="width: 100%; height: 100%">
     <Game />
   </div>
 </template>
