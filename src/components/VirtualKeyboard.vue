@@ -32,8 +32,12 @@ export default {
   },
   mounted() {
     this.alphabet.forEach(l => {
-      this.lettres.push({"cara": l, "etat": Math.floor(Math.random() * 4), "cliquable": true});
+      this.lettres.push({"cara": l, "etat": 0, "cliquable": true});
     });
+    window.addEventListener('keydown', this.handleKeydown);
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.handleKeydown);
   },
   methods: {
     initialiser() {
@@ -51,6 +55,26 @@ export default {
     },
     effacerLettre() {
       this.$emit('effacerLettre');
+    },
+    handleKeydown(event) {
+      const key = event.key;
+      if (this.alphabet.includes(key.toUpperCase())) {
+        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == key.toUpperCase()));
+      } else if (['é','è','ê','ë'].includes(key)) {
+        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == 'E'));
+      } else if (['â','à','ä'].includes(key)) {
+        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == 'A'));
+      }  else if (['î','ï'].includes(key)) {
+        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == 'I'));
+      } else if (['ô'].includes(key)) {
+        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == 'O'));
+      } else if (['û','ù'].includes(key)) {
+        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == 'U'));
+      } else if (key === "Backspace") {
+        this.effacerLettre();
+      } else if (key === "Enter") {
+        this.validerMot();
+      }
     }
   }
 }
@@ -61,7 +85,7 @@ export default {
   display: flex;
   flex-direction: row;
   gap: 20px;
-  width: 600px;
+  width: 800px;
   align-items: center;
 }
 
@@ -70,7 +94,7 @@ export default {
   flex-direction: row;
   justify-content: center;
   flex-wrap: wrap;
-  width: 450px;
+  width: 600px;
   gap: 3px;
 }
 

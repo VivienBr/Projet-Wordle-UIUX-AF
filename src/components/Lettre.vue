@@ -25,12 +25,12 @@ export default {
 <style>
 .lettre {
   padding: 10px;
-  background-color: silver;
+  background-color: dimgray;
   color: white;
   font-size: 20px;
   font-weight: bold;
   border-radius: 5px;
-  width: 40px;
+  width: 35px;
   height: 25px;
   text-align: center;
   display: flex;
@@ -39,11 +39,11 @@ export default {
 }
 
 .etat0 {
-  background-color: silver;
+  background-color: dimgray;
 }
 
 .etat1 {
-  background-color: dimgray;
+  background-color: silver;
 }
 
 .etat2 {
