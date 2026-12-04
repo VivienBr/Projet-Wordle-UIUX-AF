@@ -26,7 +26,7 @@ export default {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  width: 450px;
+  width: 600px;
   gap: 10px;
   margin-bottom: 10px;
 }

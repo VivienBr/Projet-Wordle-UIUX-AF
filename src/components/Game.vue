@@ -1,6 +1,8 @@
 <template>
   <div>
-    <Mot v-for="mot in mots_valides" :mot="mot" />
+    <div id="tentatives">
+      <Mot v-for="mot in mots_valides" :mot="mot" />
+    </div>
     <div id="saisie">
       <div id="input">
         <Lettre v-for="lettre in this.lettres_input" :lettre="lettre" />
@@ -15,6 +17,7 @@ import Mot from "./Mot.vue";
 import Chrono from "./Chrono.vue";
 import Lettre from './Lettre.vue';
 import VirtualKeyboard from './VirtualKeyboard.vue';
+import {getNouveauMot, verifWord} from '../services/api.js'
 
 export default {
   name: 'Game',
@@ -38,11 +41,12 @@ export default {
     for (let i=0; i<5; i++) {
       this.lettres_input.push({"cara": "", "etat": 0, "cliquable": false});
     }
+    getNouveauMot().then((resultat => {
+      this.mot_a_deviner = resultat;
+      console.log(this.mot_a_deviner);
+    }));
   },
   methods: {
-    validerMot(mot) {
-      this.mots_valides.push(mot);
-    },
     reinitialiserSaisie() {
       this.lettres_input.forEach(lettre => {
         lettre.cara = "";
@@ -85,17 +89,24 @@ export default {
 </script>
 
 <style>
+#tentatives {
+  width: 800px;
+  margin: auto;
+}
+
 #saisie {
   display: flex;
   flex-direction: column;
   gap: 50px;
+  width: 800px;
+  margin: auto;
 }
 
 #input {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  width: 450px;
+  width: 600px;
   gap: 10px;
 }
 
