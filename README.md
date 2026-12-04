@@ -1,10 +1,9 @@
 # Projet – Trouver le mot (M1 SDL/IHM, 2026–2027)
 
 ## Participants
-- NOM Prénom : à compléter
-- NOM Prénom : à compléter
-- NOM Prénom (si trinôme) : à compléter
-- Groupe de TP : à compléter
+- NOM Prénom : BRIOUL Vivien
+- NOM Prénom : DEVIN Julie
+- Groupe de TP : A51
 - Bonus réalisés : aucun / à compléter (12, 13, 14, 15)
 
 ## Démarrage
