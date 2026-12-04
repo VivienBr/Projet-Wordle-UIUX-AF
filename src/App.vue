@@ -1,17 +1,17 @@
 <template>
   <div style="text-align: left; width: 400px">
-    <Jeu />
+    <Game />
   </div>
 </template>
 
 <script>
-import Jeu from "./components/Jeu.vue";
+import Game from "./components/Game.vue";
 import Statistiques from "./components/Statistiques.vue";
 
 export default {
   name: 'App',
   components: {
-    Jeu,
+    Game,
     Statistiques
   }
 }

@@ -5,7 +5,7 @@
     </div>
     <div id="boutons">
       <div id="effacer" class="cliquable" @click="effacerLettre">Effacer</div>
-      <div id="valider" class="cliquable" @click="validerMot">Valider</div>
+      <div id="valider" :class="`cliquable ${this.valider_disabled ? "disabled" : ""}`" @click="validerMot">Entrée</div>
     </div>
   </div>
 </template>
@@ -14,14 +14,20 @@
 import Lettre from "./Lettre.vue";
 
 export default {
-  name: 'Clavier',
+  name: 'VirtualKeyboard',
   components: {
     Lettre
+  },
+  props: {
+    valider_disabled: {
+      type: Boolean,
+      required: true
+    }
   },
   data() {
     return {
       lettres: [],
-      alphabet: ['A', 'Z', 'E', 'R' ,'T', 'Y', 'U', 'I', 'O', 'P', 'Q', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'W', 'X', 'C', 'V', 'B', 'N']
+      alphabet: ['A', 'Z', 'E', 'R' ,'T', 'Y', 'U', 'I', 'O', 'P', 'Q', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'W', 'X', 'C', 'V', 'B', 'N'],
     }
   },
   mounted() {
@@ -39,7 +45,9 @@ export default {
       this.$emit('clicLettre', lettre);
     },
     validerMot() {
-      this.$emit('validerMot');
+      if (!this.valider_disabled) {
+        this.$emit('validerMot');
+      }
     },
     effacerLettre() {
       this.$emit('effacerLettre');
@@ -83,5 +91,10 @@ export default {
 
 #valider {
   background-color: teal;
+}
+
+#valider.disabled {
+  opacity: 0.4;
+  cursor: normal;
 }
 </style>

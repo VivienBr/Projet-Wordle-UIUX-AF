@@ -1,27 +1,37 @@
 <template>
-  <div id="saisie">
-    <div id="input">
-      <Lettre v-for="lettre in this.lettres" :lettre="lettre" />
-    </div>
-    <Clavier @clicLettre="clicLettreClavier" @validerMot="validerMot" @effacerLettre="effacerLettre" />
+  <div>
+    <Mot v-for="mot in mots_valides" :mot="mot" />
+    <div id="saisie">
+      <div id="input">
+        <Lettre v-for="lettre in this.lettres" :lettre="lettre" />
+      </div>
+      <VirtualKeyboard v-model="valider_disabled" @clicLettre="clicLettreClavier" @validerMot="validerMot" @effacerLettre="effacerLettre" />
+  </div>
   </div>
 </template>
 
 <script>
+import Mot from "./Mot.vue";
+import Chrono from "./Chrono.vue";
 import Lettre from './Lettre.vue';
-import Clavier from './Clavier.vue';
+import VirtualKeyboard from './VirtualKeyboard.vue';
 
 export default {
-  name: 'Saisie',
+  name: 'Jeu',
   components: {
+    Mot,
+    Chrono,
     Lettre,
-    Clavier
+    VirtualKeyboard
   },
   data() {
     return {
-      lettres: [],
+      mot_a_deviner: "",
+      mots_valides: [],
+      lettres_input: [],
       mot: "",
-      id_curseur: 0
+      id_curseur: 0,
+      valider_disabled: true
     }
   },
   mounted() {
@@ -30,6 +40,9 @@ export default {
     }
   },
   methods: {
+    validerMot(mot) {
+      this.mots_valides.push(mot);
+    },
     reinitialiserSaisie() {
       this.lettres.forEach(lettre => {
         lettre.cara = "";
@@ -45,23 +58,26 @@ export default {
         this.mot += lettre.cara.toLowerCase();
       }
     },
-    validerMot() {
-      // ajouter le test avec l'api et le changement d'état des lettres
-      console.log(this.mot);
-      const copieLettres = this.lettres.map(lettre => ({ ...lettre }));
-      this.$emit("validerMot", copieLettres);
-      this.reinitialiserSaisie();
-    },
     effacerLettre() {
       if (this.mot.length > 0) {
         this.id_curseur -= 1;
         this.lettres[this.id_curseur].cara = "";
         this.mot = this.mot.substring(0, this.mot.length - 1);
       }
+    },
+    validerMot() {
+      // ajouter le test avec l'api et le changement d'état des lettres
+      if (this.mot.length == 5) {
+        console.log(this.mot);
+        const copieLettres = this.lettres.map(lettre => ({ ...lettre }));
+        this.mots_valides.push(copieLettres);
+        this.reinitialiserSaisie();
+      }
     }
   }
 }
 </script>
+
 <style>
 #saisie {
   display: flex;
