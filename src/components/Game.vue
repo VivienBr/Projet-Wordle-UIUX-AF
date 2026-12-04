@@ -6,6 +6,7 @@
         <Lettre v-for="lettre in this.lettres_input" :lettre="lettre" />
       </div>
       <VirtualKeyboard v-model="this.valider_disabled" :valider_disabled="valider_disabled" @clicLettre="clicLettreClavier" @validerMot="validerMot" @effacerLettre="effacerLettre" />
+      <Chrono ref="chrono" :actif="chrono_actif" @tick="majDuree" @tempsEcoule="tempsEcoule"/>
   </div>
   </div>
 </template>
@@ -40,9 +41,6 @@ export default {
     }
   },
   methods: {
-    validerMot(mot) {
-      this.mots_valides.push(mot);
-    },
     reinitialiserSaisie() {
       this.lettres_input.forEach(lettre => {
         lettre.cara = "";
@@ -72,7 +70,6 @@ export default {
       }
     },
     validerMot() {
-      // ajouter le test avec l'api et le changement d'état des lettres
       if (this.mot.length == 5) {
         console.log(this.mot);
         const copieLettres = this.lettres_input.map(lettre => ({ ...lettre }));

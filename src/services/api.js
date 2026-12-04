@@ -10,12 +10,12 @@ const apiClient = axios.create({
 
 export async function getNouveauMot() {
     const response = await apiClient.get('/api/new-game');
-    return response.data.word.toLowerCase();
+    return response.data.word;
 }
 
 export async function verifWord(mot) {
     const response = await apiClient.post('/api/check-word', {
-        word: mot.toLowerCase()
+        word: mot
     });
     return Boolean(response.data.isWord);
 }
