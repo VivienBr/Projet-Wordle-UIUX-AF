@@ -22,29 +22,23 @@ export default {
     valider_disabled: {
       type: Boolean,
       required: true
-    }
-  },
-  data() {
-    return {
-      lettres: [],
-      alphabet: ['A', 'Z', 'E', 'R' ,'T', 'Y', 'U', 'I', 'O', 'P', 'Q', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'W', 'X', 'C', 'V', 'B', 'N'],
+    },
+    lettres: {
+      type: Object,
+      required: true
+    },
+    alphabet: {
+      type: Object,
+      required: true
     }
   },
   mounted() {
-    this.alphabet.forEach(l => {
-      this.lettres.push({"cara": l, "etat": 0, "cliquable": true});
-    });
     window.addEventListener('keydown', this.handleKeydown);
   },
   beforeUnmount() {
     window.removeEventListener('keydown', this.handleKeydown);
   },
   methods: {
-    initialiser() {
-      this.lettres.forEach(lettre => {
-        lettre.etat = 0
-      });
-    },
     clicLettre(lettre) {
       this.$emit('clicLettre', lettre);
     },
@@ -58,8 +52,8 @@ export default {
     },
     handleKeydown(event) {
       const key = event.key;
-      if (this.alphabet.includes(key.toUpperCase())) {
-        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == key.toUpperCase()));
+      if (this.alphabet.includes(key)) {
+        this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == key));
       } else if (['é','è','ê','ë'].includes(key)) {
         this.$emit('clicLettre', this.lettres.find(lettre => lettre.cara == 'E'));
       } else if (['â','à','ä'].includes(key)) {
@@ -87,6 +81,7 @@ export default {
   gap: 20px;
   width: 800px;
   align-items: center;
+  margin-top: 30px;
 }
 
 #lettres {

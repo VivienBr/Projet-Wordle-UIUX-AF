@@ -13,7 +13,7 @@ export async function getNouveauMot() {
     return response.data.word;
 }
 
-export async function verifWord(mot) {
+export async function verifMot(mot) {
     const response = await apiClient.post('/api/check-word', {
         word: mot
     });
